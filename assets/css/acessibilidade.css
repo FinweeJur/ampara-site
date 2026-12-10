@@ -270,7 +270,7 @@ summary,
   color: #1a0d08;
 }
 
-﻿/* ── Tema claro: as faixas verdes viram verde-claro ─────────────────── */
+/* ── Tema claro: as faixas verdes viram verde-claro ─────────────────── */
 :root[data-tema="claro"] {
   --surface-green: #e1efe7;
   color-scheme: light;
@@ -1828,4 +1828,35 @@ h3 {
 :root[data-tema="claro"] .cta .pulse-dot::after,
 :root[data-tema="claro"] .quote-band .pulse-dot::after {
   color: var(--clay);
+}
+/* Em telas estreitas a barra volta ao fluxo normal: sem deslocamento
+   vertical que a faça cobrir o conteúdo abaixo do cabeçalho. */
+@media (max-width: 720px) {
+  .a11y-barra {
+    top: auto;
+  }
+}
+/* O diálogo do assistente só existe quando aberto. Sem isto, o
+   `display:flex` do componente vence o `display:none` padrão do
+   <dialog> fechado e o cartão fica solto por cima do rodapé. */
+.assistente:not([open]) {
+  display: none;
+}
+
+/* No celular os botões da barra não esticam: mantêm 44 px e ficam
+   centralizados, sem virar blocos gigantes na última linha. */
+@media (max-width: 720px) {
+  .a11y-barra__controles {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .a11y-btn {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 720px) {
+  .a11y-barra__grupo {
+    flex: 0 0 auto;
+  }
 }
