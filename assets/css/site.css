@@ -2730,3 +2730,8 @@ img[src*="assembleia"] {
 img[src*="hero-reparacao"] {
   object-position: 42% 34%;
 }
+.note-card__media {
+  margin-bottom: 1.15rem;
+  border-radius: 12px;
+  overflow: hidden;
+}

@@ -1649,3 +1649,6 @@ h3 {
 .assistente__fechar::before {
   display: inline-block;
 }
+.a11y-btn {
+  border-radius: 8px;
+}
