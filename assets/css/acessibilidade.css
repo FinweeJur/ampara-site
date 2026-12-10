@@ -1417,3 +1417,235 @@ h3 {
 .a11y-barra__controles {
   gap: 0.3rem 0.4rem;
 }
+/* Barra abaixo do cabeçalho: o cabeçalho fica no topo e a barra logo abaixo. */
+.site-header {
+  top: 0;
+}
+
+.a11y-barra {
+  top: var(--header-h);
+}
+
+@media (max-width: 720px) {
+  .a11y-barra {
+    z-index: 90;
+  }
+}
+
+/* Até 999 px: só ícones e emojis, para caber na mesma linha do rótulo. */
+@media (max-width: 999px) {
+  .a11y-btn {
+    min-height: 44px;
+    padding: 0.2rem;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .a11y-btn--texto {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.68rem;
+  }
+
+  .a11y-btn::before {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .a11y-barra__rotulo {
+    width: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .a11y-barra__rotulo {
+    width: auto;
+  }
+}
+/* Em telas estreitas, mantém o texto e reduz o espaçamento para caber em uma linha. */
+@media (max-width: 999px) {
+  .a11y-barra .wrap {
+    width: calc(100% - 16px);
+  }
+
+  .a11y-barra__rotulo {
+    width: auto;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .a11y-barra__rotulo svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .a11y-barra__controles {
+    gap: 0.12rem 0.18rem;
+  }
+
+  .a11y-btn {
+    min-height: 44px;
+    padding: 0.2rem 0.28rem;
+    gap: 0.1rem;
+    font-size: 0.72rem;
+  }
+
+  .a11y-btn--texto {
+    padding: 0.2rem 0.3rem;
+    font-size: 0.68rem;
+  }
+
+  .a11y-btn::before {
+    margin-right: 0.12rem;
+    font-size: 0.95rem;
+  }
+}
+/* Ajustes de legibilidade no tema escuro. */
+:root[data-tema="escuro"] .name-card h3 em {
+  color: var(--mint);
+}
+
+:root[data-tema="escuro"] .principle__arrow {
+  color: var(--mint);
+  opacity: 0.7;
+}
+
+:root[data-tema="escuro"] .filter:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
+:root[data-tema="escuro"] .assistente__sugestao:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
+:root[data-tema="escuro"] .field input:focus,
+:root[data-tema="escuro"] .field select:focus,
+:root[data-tema="escuro"] .field textarea:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(191, 227, 209, 0.2);
+}
+
+/* O mesmo cuidado no alto contraste. */
+:root[data-contraste="alto"] .name-card h3 em,
+:root[data-contraste="alto"] .principle__arrow,
+:root[data-contraste="alto"] .filter:hover,
+:root[data-contraste="alto"] .assistente__sugestao:hover {
+  color: #ffdf00;
+  opacity: 1;
+}
+
+:root[data-contraste="alto"] .filter:hover,
+:root[data-contraste="alto"] .assistente__sugestao:hover {
+  border-color: #ffdf00;
+}
+/* Texto dos controles em pelo menos 12 px. */
+.a11y-btn {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 999px) {
+  .a11y-btn {
+    font-size: 0.75rem;
+    padding: 0.18rem 0.25rem;
+    gap: 0.08rem;
+  }
+
+  .a11y-btn--texto {
+    font-size: 0.75rem;
+    padding: 0.18rem 0.26rem;
+  }
+
+  .a11y-barra__rotulo {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .a11y-barra__rotulo {
+    display: none;
+  }
+}
+
+/* ── Ícones Lucide na barra (sobrepõe os emojis antigos) ─────────────── */
+.a11y-btn::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+  margin-right: 0.35em;
+}
+
+.a11y-btn[data-a11y="diminuir"],
+.a11y-btn[data-a11y="aumentar"] { --icone: var(--i-type); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="claro"] { --icone: var(--i-sun); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="escuro"] { --icone: var(--i-moon); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="sistema"] { --icone: var(--i-sun-moon); }
+.a11y-btn[data-a11y="contraste"] { --icone: var(--i-contrast); }
+.a11y-btn[data-a11y="leitura"] { --icone: var(--i-book); }
+.a11y-btn[data-a11y="ouvir"] { --icone: var(--i-volume); }
+.a11y-btn[data-a11y="parar"] { --icone: var(--i-square); }
+.a11y-btn[data-a11y="vlibras"] { --icone: var(--i-hand); }
+.a11y-btn[data-assistente-abrir] { --icone: var(--i-message); }
+
+.a11y-btn[data-a11y="contraste"][aria-pressed="true"],
+.a11y-btn[data-a11y="leitura"][aria-pressed="true"],
+.a11y-btn[data-a11y="vlibras"][aria-pressed="true"] {
+  --icone: var(--i-check);
+}
+
+.assistente__enviar { --icone: var(--i-send); }
+.assistente__enviar::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+  margin-right: 0.3em;
+}
+
+.assistente__fechar { font-size: 0; }
+.assistente__fechar::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+}
+.assistente__fechar { --icone: var(--i-x); }
+
+@media (max-width: 700px) {
+  .a11y-btn::before {
+    display: none;
+  }
+}
+.assistente[open] {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+}
+/* Só mostra o pseudo-ícone quando o botão define um Lucide. */
+.btn::before {
+  display: none;
+}
+
+.hero__actions .btn--primary::before,
+.hero__actions .btn--ghost-light::before,
+.cta .btn--primary::before,
+.cta .btn--ghost-light::before,
+.form .btn--primary::before,
+.busca__campo .btn::before {
+  display: inline-block;
+}
+
+.assistente__enviar::before,
+.assistente__fechar::before {
+  display: inline-block;
+}

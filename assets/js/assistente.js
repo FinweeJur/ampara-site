@@ -107,7 +107,7 @@
         <h2 id="assistente-titulo">Assistente virtual</h2>
         <p id="assistente-descricao">Respostas prontas sobre a AMPARA. Não substitui atendimento humano.</p>
       </div>
-      <button class="assistente__fechar" type="button" data-assistente-fechar aria-label="Fechar assistente">×</button>
+      <button class="assistente__fechar" type="button" data-assistente-fechar aria-label="Fechar assistente" data-tip="Fechar o assistente virtual.">×</button>
     </div>
     <div class="assistente__log" role="log" aria-live="polite" aria-relevant="additions" data-assistente-log></div>
     <div class="assistente__sugestoes" data-assistente-sugestoes></div>
@@ -115,13 +115,15 @@
       <label for="assistente-campo">Sua pergunta</label>
       <div class="assistente__linha">
         <input id="assistente-campo" name="pergunta" type="text" autocomplete="off" maxlength="300" placeholder="Ex.: como me associar?" required>
-        <button class="assistente__enviar" type="submit">Enviar</button>
+        <button class="assistente__enviar" type="submit" data-tip="Enviar sua pergunta ao assistente virtual.">Enviar</button>
       </div>
     </form>
     <p class="assistente__nota">As mensagens ficam apenas nesta página e não são enviadas a um servidor. Para atendimento humano, <a href="contato.html">fale com a AMPARA</a>.</p>
   `;
 
-  document.body.append(dialogo);
+  const rodape = document.querySelector(".site-footer");
+  if (rodape) rodape.before(dialogo);
+  else document.body.append(dialogo);
 
   const log = dialogo.querySelector("[data-assistente-log]");
   const form = dialogo.querySelector("[data-assistente-form]");

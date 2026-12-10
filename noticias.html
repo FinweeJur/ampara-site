@@ -13,8 +13,9 @@
   <meta property="og:image" content="assets/img/hero-reparacao.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261210g">
-  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/icones.css?v=20261210s">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210s">
+  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210s">
   <noscript><style>.a11y-barra{display:none !important}</style></noscript>
     <script>
     (function () {
@@ -41,45 +42,6 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
-    <div class="wrap a11y-barra__inner">
-      <p class="a11y-barra__rotulo">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-          <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
-          <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-        </svg>
-        Acessibilidade
-      </p>
-      <div class="a11y-barra__controles">
-        <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
-          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="Diminuir tamanho do texto">A−</button>
-          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="Aumentar tamanho do texto">A+</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Alterar tema. Atual: sistema">Tema: sistema</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false">Leitura</button>
-        </div>
-        <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
-          <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta">Ouvir</button>
-          <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" hidden>Parar</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Ativar tradução em Libras com VLibras">Libras</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false">Assistente</button>
-        </div>
-      </div>
-      <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
-    </div>
-  </div>
-
   <header class="site-header" data-header>
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
@@ -104,12 +66,12 @@
       </nav>
 
       <div class="site-header__actions">
-        <a class="header-tool" href="busca.html" aria-label="Buscar no site">
+        <a class="header-tool" href="busca.html" aria-label="Buscar no site" data-tip="Abrir a busca no site.">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
           <span class="header-tool__texto">Buscar</span>
         </a>
-        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
+        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24" data-tip="Ir para o formulário de contato e participar.">Venha fazer parte</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-tip="Abrir ou fechar o menu de navegação." data-nav-toggle>
           <span></span><span></span>
         </button>
       </div>
@@ -126,10 +88,49 @@
     </div>
   </header>
 
+  <div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
+      <div class="wrap a11y-barra__inner">
+        <p class="a11y-barra__rotulo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
+            <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          Acessibilidade
+        </p>
+        <div class="a11y-barra__controles">
+          <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
+            <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="A−. Diminuir tamanho do texto" data-tip="Diminuir o tamanho do texto até 90%.">A−</button>
+            <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="A+. Aumentar tamanho do texto" data-tip="Aumentar o tamanho do texto até 150%.">A+</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Tema sistema. Alterar tema" data-tip="Alternar entre tema claro, escuro e o tema do sistema.">Tema</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Contraste. Ativar alto contraste" data-tip="Ligar ou desligar o alto contraste.">Contraste</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false" aria-label="Leitura. Ativar leitura fácil" data-tip="Ativar fonte legível, mais espaçamento e linhas curtas.">Leitura</button>
+          </div>
+          <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
+            <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta" data-tip="Ouvir o conteúdo da página em voz alta.">Ouvir</button>
+            <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" data-tip="Parar a leitura em voz alta." hidden>Parar</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Libras. Ativar tradução em Libras com VLibras" data-tip="Abrir o VLibras, tradução automática em Libras. Não substitui intérprete humano.">Libras</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false" aria-label="Chat. Abrir assistente virtual" data-tip="Abrir o assistente virtual com respostas prontas sobre a AMPARA.">Chat</button>
+          </div>
+        </div>
+        <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
   <main id="conteudo" tabindex="-1">
     <section class="pagehead" aria-labelledby="page-title">
       <div class="wrap pagehead__inner">
-        <p class="eyebrow"><span aria-hidden="true">📰</span> A palavra da AMPARA</p>
+        <p class="eyebrow"><span class="icone icone-newspaper" aria-hidden="true"></span> A palavra da AMPARA</p>
         <h1 id="page-title">Notícias e Notas</h1>
         <p class="lead">Notas, posicionamentos e notícias da AMPARA. O espaço começa agora e será atualizado com a produção da associação.</p>
       </div>
@@ -141,9 +142,9 @@
         <h2 class="visually-hidden" id="publicacoes-title">Publicações</h2>
 
         <div class="filter-bar" data-filter-bar role="group" aria-label="Filtrar publicações">
-          <button class="filter" type="button" data-filter="todas" aria-pressed="true">Todas <span class="filter__count">4</span></button>
-          <button class="filter" type="button" data-filter="nota" aria-pressed="false"><span aria-hidden="true">📝</span> Notas <span class="filter__count">4</span></button>
-          <button class="filter" type="button" data-filter="noticia" aria-pressed="false"><span aria-hidden="true">📰</span> Notícias <span class="filter__count">0</span></button>
+          <button class="filter" type="button" data-filter="todas" aria-pressed="true" data-tip="Mostrar todas as publicações.">Todas <span class="filter__count">4</span></button>
+          <button class="filter" type="button" data-filter="nota" aria-pressed="false" data-tip="Mostrar apenas as notas."><span class="icone icone-pen" aria-hidden="true"></span> Notas <span class="filter__count">4</span></button>
+          <button class="filter" type="button" data-filter="noticia" aria-pressed="false" data-tip="Mostrar apenas as notícias."><span class="icone icone-newspaper" aria-hidden="true"></span> Notícias <span class="filter__count">0</span></button>
         </div>
 
         <article class="note-featured reveal" id="criacao" data-type="nota">
@@ -153,7 +154,7 @@
           </div>
           <div class="note-featured__body">
             <div class="note-card__meta">
-              <span class="tag"><span aria-hidden="true">📝</span> Nota</span>
+              <span class="tag"><span class="icone icone-pen" aria-hidden="true"></span> Nota</span>
               <span>2026</span>
             </div>
             <h2>A AMPARA foi criada em 2026</h2>
@@ -182,7 +183,7 @@
         <div class="news-grid">
           <article class="note-card reveal" data-type="nota">
             <a class="note-card__link" href="sobre.html#nome">
-              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">📝</span> Nota</span><span>Institucional</span></div>
+              <div class="note-card__meta"><span class="tag"><span class="icone icone-pen" aria-hidden="true"></span> Nota</span><span>Institucional</span></div>
               <div class="note-card__media"><img src="assets/img/chapeu.jpg" width="1200" height="800" alt="Chapéu de palha com um tecido verde amarrado, em meio ao ato de 6 anos do crime, em 2025." loading="lazy" decoding="async"></div>
               <h3>De onde vem o nome Ampara e Mutirão</h3>
               <p>Amparar é dar apoio e proteção. Mutirão é auto organização, resistência e esperança.</p>
@@ -192,7 +193,7 @@
 
           <article class="note-card reveal" data-type="nota">
             <a class="note-card__link" href="atuacao.html#territorios">
-              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">📝</span> Nota</span><span>Territórios</span></div>
+              <div class="note-card__meta"><span class="tag"><span class="icone icone-pen" aria-hidden="true"></span> Nota</span><span>Territórios</span></div>
               <div class="note-card__media"><img src="assets/img/voz-mulher.jpg" width="1400" height="934" alt="Mulher fala ao microfone vestindo camiseta do Movimento dos Atingidos por Barragens, no ato de 6 anos do crime, em 2025." loading="lazy" decoding="async"></div>
               <h3>Seis áreas prioritárias, uma bacia</h3>
               <p>Betim, Juatuba, Igarapé, Mário Campos, Mateus Leme e São Joaquim de Bicas: as áreas prioritárias da nossa atuação.</p>
@@ -202,7 +203,7 @@
 
           <article class="note-card reveal" data-type="nota">
             <a class="note-card__link" href="sobre.html#nome">
-              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">📝</span> Nota</span><span>Memória</span></div>
+              <div class="note-card__meta"><span class="tag"><span class="icone icone-pen" aria-hidden="true"></span> Nota</span><span>Memória</span></div>
               <div class="note-card__media"><img src="assets/img/assembleia.jpg" width="1600" height="1066" alt="Pessoas em uma assembleia levantam os braços em um gesto coletivo." loading="lazy" decoding="async"></div>
               <h3>Mutirão é esperançar</h3>
               <p>A força de quem corre atrás do pão de cada dia e sabe o valor da solidariedade e da comunidade.</p>
@@ -224,8 +225,8 @@
         <p class="eyebrow"><span class="pulse-dot pulse-dot--mint" aria-hidden="true"></span> Mobilização</p>
         <h2 id="cta-title">Venha fazer parte dessa mobilização com a gente.</h2>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="contato.html" data-magnet="0.22" data-glow>Fale com a AMPARA</a>
-          <a class="btn btn--ghost-light" href="atuacao.html">Conheça a atuação</a>
+          <a class="btn btn--primary" href="contato.html" data-magnet="0.22" data-glow data-tip="Abrir o formulário de contato para falar com a AMPARA.">Fale com a AMPARA</a>
+          <a class="btn btn--ghost-light" href="atuacao.html" data-tip="Ver os nove princípios e os territórios de atuação.">Conheça a atuação</a>
         </div>
       </div>
     </section>
@@ -253,18 +254,18 @@
 
         <div class="footer__cols">
           <div class="footer__col">
-            <h2><span aria-hidden="true">🧭</span> Navegação</h2>
+            <h2><span class="icone icone-compass" aria-hidden="true"></span> Navegação</h2>
             <ul>
               <li><a href="index.html">Página inicial</a></li>
               <li><a href="atuacao.html">Atuação</a></li>
               <li><a href="noticias.html">Notícias e Notas</a></li>
               <li><a href="sobre.html">Sobre nós</a></li>
               <li><a href="contato.html">Entre em contato</a></li>
-              <li><a href="acessibilidade.html">Acessibilidade</a></li>
+              <li><a href="acessibilidade.html" data-tip="Ver a declaração de acessibilidade e como reportar barreiras.">Acessibilidade</a></li>
             </ul>
           </div>
           <div class="footer__col">
-            <h2><span aria-hidden="true">📍</span> Sede</h2>
+            <h2><span class="icone icone-mappin" aria-hidden="true"></span> Sede</h2>
             <address>
               Rua Adail dos Santos Junior, nº 32<br>
               Bairro Vale do Sol II<br>
@@ -278,13 +279,13 @@
 
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> AMPARA · Associação Mutirão da Bacia do Paraopeba</span>
-        <span><span aria-hidden="true">📷</span> Fotografias: Nívea Magno · <a href="#conteudo">Voltar ao topo</a></span>
+        <span><span class="icone icone-camera" aria-hidden="true"></span> Fotografias: Nívea Magno · <a href="#conteudo" data-tip="Ir para o início da página.">Voltar ao topo</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261210g" defer></script>
-  <script src="assets/js/acessibilidade.js?v=20261210g" defer></script>
-  <script src="assets/js/assistente.js?v=20261210g" defer></script>
+  <script src="assets/js/site.js?v=20261210s" defer></script>
+  <script src="assets/js/acessibilidade.js?v=20261210s" defer></script>
+  <script src="assets/js/assistente.js?v=20261210s" defer></script>
 </body>
 </html>

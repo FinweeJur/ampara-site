@@ -31,28 +31,28 @@
   src: url("../fonts/satoshi-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("../fonts/satoshi-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("../fonts/satoshi-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("../fonts/satoshi-900.woff2") format("woff2");
   font-weight: 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* ---------- Tokens ---------- */
@@ -2551,4 +2551,182 @@ body.menu-open {
   color: var(--cream);
   font-size: 0.66rem;
   letter-spacing: 0.02em;
+}
+
+/* ── Dica flutuante (hover/foco) ───────────────────────────────────────── */
+.dica-flutuante {
+  position: fixed;
+  z-index: 2000;
+  max-width: 280px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--cream);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.dica-flutuante[hidden] {
+  display: none;
+}
+
+.dica-flutuante::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top: 6px solid var(--green);
+  border-bottom: 0;
+}
+
+.dica-flutuante[data-lado="baixo"]::after {
+  top: -6px;
+  bottom: auto;
+  border-top: 0;
+  border-bottom: 6px solid var(--green);
+}
+
+:root[data-contraste="alto"] .dica-flutuante {
+  background: #ffdf00;
+  border: 1px solid #ffffff;
+  color: #000000;
+}
+
+:root[data-contraste="alto"] .dica-flutuante::after {
+  border-top-color: #ffdf00;
+  border-bottom-color: #ffdf00;
+}
+
+:root[data-leitura="facil"] .dica-flutuante {
+  font-family: Verdana, Tahoma, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+@media print {
+  .dica-flutuante {
+    display: none !important;
+  }
+}
+
+/* ── Ícones Lucide (SVG em máscara, sem biblioteca) ───────────────────── */
+.icone {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.12em;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+}
+
+.eyebrow .icone {
+  width: 17px;
+  height: 17px;
+}
+
+.tag .icone {
+  width: 13px;
+  height: 13px;
+}
+
+.name-card__num .icone,
+.hero__badge .icone,
+.footer__col h2 .icone,
+.footer__bottom .icone {
+  width: 14px;
+  height: 14px;
+}
+
+.a11y-btn::before,
+.btn::before,
+.assistente__enviar::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+  margin-right: 0.35em;
+}
+
+.a11y-btn[data-a11y="diminuir"],
+.a11y-btn[data-a11y="aumentar"] { --icone: var(--i-type); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="claro"] { --icone: var(--i-sun); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="escuro"] { --icone: var(--i-moon); }
+.a11y-btn[data-a11y="tema"][data-tema-ui="sistema"] { --icone: var(--i-sun-moon); }
+.a11y-btn[data-a11y="contraste"] { --icone: var(--i-contrast); }
+.a11y-btn[data-a11y="leitura"] { --icone: var(--i-book); }
+.a11y-btn[data-a11y="ouvir"] { --icone: var(--i-volume); }
+.a11y-btn[data-a11y="parar"] { --icone: var(--i-square); }
+.a11y-btn[data-a11y="vlibras"] { --icone: var(--i-hand); }
+.a11y-btn[data-assistente-abrir] { --icone: var(--i-message); }
+
+.a11y-btn[data-a11y="contraste"][aria-pressed="true"],
+.a11y-btn[data-a11y="leitura"][aria-pressed="true"],
+.a11y-btn[data-a11y="vlibras"][aria-pressed="true"] {
+  --icone: var(--i-check);
+}
+
+.hero__actions .btn--primary { --icone: var(--i-megafone); }
+.hero__actions .btn--ghost-light { --icone: var(--i-handshake); }
+.cta .btn--primary { --icone: var(--i-message); }
+.cta .btn--ghost-light { --icone: var(--i-sprout); }
+.form .btn--primary { --icone: var(--i-mail); }
+.busca__campo .btn { --icone: var(--i-search); }
+
+.assistente__enviar { --icone: var(--i-send); }
+.assistente__fechar {
+  font-size: 0;
+  --icone: var(--i-x);
+}
+.assistente__fechar::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+}
+
+@media (max-width: 700px) {
+  .a11y-btn::before {
+    display: none;
+  }
+}
+
+/* Rostos mais centralizados no recorte das fotos. */
+img[src*="retrato-mulher"],
+img[src*="sorriso"],
+img[src*="mulher-capelo"],
+img[src*="mulher-microfone"],
+img[src*="indigena"] {
+  object-position: 50% 24%;
+}
+
+img[src*="cartao-6-anos"] {
+  object-position: 50% 18%;
+}
+
+img[src*="voz-mulher"] {
+  object-position: 48% 26%;
+}
+
+img[src*="chapeu"] {
+  object-position: 50% 46%;
+}
+
+img[src*="assembleia"] {
+  object-position: 50% 35%;
+}
+
+img[src*="hero-reparacao"] {
+  object-position: 42% 34%;
 }

@@ -8,8 +8,9 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0e3b33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261210g">
-  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/icones.css?v=20261210s">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210s">
+  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210s">
   <noscript><style>.a11y-barra{display:none !important}</style></noscript>
     <script>
     (function () {
@@ -36,46 +37,7 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
-    <div class="wrap a11y-barra__inner">
-      <p class="a11y-barra__rotulo">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-          <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
-          <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-        </svg>
-        Acessibilidade
-      </p>
-      <div class="a11y-barra__controles">
-        <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
-          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="Diminuir tamanho do texto">A−</button>
-          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="Aumentar tamanho do texto">A+</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Alterar tema. Atual: sistema">Tema: sistema</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false">Leitura</button>
-        </div>
-        <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
-          <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta">Ouvir</button>
-          <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" hidden>Parar</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Ativar tradução em Libras com VLibras">Libras</button>
-        </div>
-        <div class="a11y-barra__grupo">
-          <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false">Assistente</button>
-        </div>
-      </div>
-      <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
-    </div>
-  </div>
-
-  <header class="site-header" data-header>
+<header class="site-header" data-header>
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
         <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -99,12 +61,12 @@
       </nav>
 
       <div class="site-header__actions">
-        <a class="header-tool" href="busca.html" aria-label="Buscar no site">
+        <a class="header-tool" href="busca.html" aria-label="Buscar no site" data-tip="Abrir a busca no site.">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
           <span class="header-tool__texto">Buscar</span>
         </a>
-        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
+        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24" data-tip="Ir para o formulário de contato e participar.">Venha fazer parte</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-tip="Abrir ou fechar o menu de navegação." data-nav-toggle>
           <span></span><span></span>
         </button>
       </div>
@@ -120,14 +82,53 @@
     </div>
   </header>
 
+  <div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
+      <div class="wrap a11y-barra__inner">
+        <p class="a11y-barra__rotulo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
+            <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          Acessibilidade
+        </p>
+        <div class="a11y-barra__controles">
+          <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
+            <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="A−. Diminuir tamanho do texto" data-tip="Diminuir o tamanho do texto até 90%.">A−</button>
+            <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="A+. Aumentar tamanho do texto" data-tip="Aumentar o tamanho do texto até 150%.">A+</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Tema sistema. Alterar tema" data-tip="Alternar entre tema claro, escuro e o tema do sistema.">Tema</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Contraste. Ativar alto contraste" data-tip="Ligar ou desligar o alto contraste.">Contraste</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false" aria-label="Leitura. Ativar leitura fácil" data-tip="Ativar fonte legível, mais espaçamento e linhas curtas.">Leitura</button>
+          </div>
+          <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
+            <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta" data-tip="Ouvir o conteúdo da página em voz alta.">Ouvir</button>
+            <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" data-tip="Parar a leitura em voz alta." hidden>Parar</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Libras. Ativar tradução em Libras com VLibras" data-tip="Abrir o VLibras, tradução automática em Libras. Não substitui intérprete humano.">Libras</button>
+          </div>
+          <div class="a11y-barra__grupo">
+            <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false" aria-label="Chat. Abrir assistente virtual" data-tip="Abrir o assistente virtual com respostas prontas sobre a AMPARA.">Chat</button>
+          </div>
+        </div>
+        <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
   <main id="conteudo" tabindex="-1">
     <section class="pagehead" aria-labelledby="page-title">
       <div class="wrap pagehead__inner">
-        <p class="eyebrow"><span aria-hidden="true">🧭</span> Erro 404</p>
+        <p class="eyebrow"><span class="icone icone-compass" aria-hidden="true"></span> Erro 404</p>
         <h1 id="page-title">Esta página não existe.</h1>
         <p class="lead">O endereço mudou ou foi digitado errado. Mas a luta continua logo ali.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="index.html" data-magnet="0.2">Voltar para o início</a>
+          <a class="btn btn--primary" href="index.html" data-magnet="0.2" data-tip="Voltar para a página inicial.">Voltar para o início</a>
           <a class="btn btn--ghost" href="contato.html">Falar com a AMPARA</a>
         </div>
       </div>
@@ -176,9 +177,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261210g" defer></script>
-  <script src="assets/js/acessibilidade.js?v=20261210g" defer></script>
-  <script src="assets/js/assistente.js?v=20261210g" defer></script>
+  <script src="assets/js/site.js?v=20261210s" defer></script>
+  <script src="assets/js/acessibilidade.js?v=20261210s" defer></script>
+  <script src="assets/js/assistente.js?v=20261210s" defer></script>
 </body>
 </html>
 

@@ -243,6 +243,87 @@
     });
   }
 
+  /* ---------- Dica flutuante (hover e foco) ---------- */
+  const dica = document.createElement("div");
+  dica.className = "dica-flutuante";
+  dica.id = "dica-flutuante";
+  dica.setAttribute("role", "tooltip");
+  dica.hidden = true;
+  document.body.append(dica);
+
+  let alvoDica = null;
+
+  const escondeDica = () => {
+    if (!alvoDica) return;
+    const original = alvoDica.dataset.dicaOrig || "";
+    if (original) alvoDica.setAttribute("aria-describedby", original);
+    else alvoDica.removeAttribute("aria-describedby");
+    alvoDica = null;
+    dica.hidden = true;
+    dica.removeAttribute("data-lado");
+  };
+
+  const mostraDica = (elemento) => {
+    if (!elemento || !elemento.dataset.tip || elemento === alvoDica) return;
+    escondeDica();
+    alvoDica = elemento;
+    dica.textContent = elemento.dataset.tip;
+    dica.hidden = false;
+
+    const original = elemento.getAttribute("aria-describedby") || "";
+    elemento.dataset.dicaOrig = original;
+    elemento.setAttribute(
+      "aria-describedby",
+      original ? `${original} dica-flutuante` : "dica-flutuante"
+    );
+
+    const alvo = elemento.getBoundingClientRect();
+    const caixa = dica.getBoundingClientRect();
+    let esquerda = alvo.left + alvo.width / 2 - caixa.width / 2;
+    esquerda = Math.max(8, Math.min(window.innerWidth - caixa.width - 8, esquerda));
+    let topo = alvo.top - caixa.height - 8;
+    let lado = "cima";
+
+    if (elemento.closest(".a11y-barra")) {
+      topo = alvo.bottom + 8;
+      lado = "baixo";
+    } else if (topo < 8) {
+      topo = alvo.bottom + 8;
+      lado = "baixo";
+    }
+
+    dica.style.left = `${esquerda}px`;
+    dica.style.top = `${topo}px`;
+    dica.dataset.lado = lado;
+  };
+
+  document.addEventListener("pointerover", (evento) => {
+    const alvo = evento.target.closest("[data-tip]");
+    if (alvo) mostraDica(alvo);
+  });
+
+  document.addEventListener("pointerout", (evento) => {
+    const alvo = evento.target.closest("[data-tip]");
+    if (alvo && !alvo.contains(evento.relatedTarget)) escondeDica();
+  });
+
+  document.addEventListener("focusin", (evento) => {
+    const alvo = evento.target.closest("[data-tip]");
+    if (alvo) mostraDica(alvo);
+  });
+
+  document.addEventListener("focusout", (evento) => {
+    const alvo = evento.target.closest("[data-tip]");
+    if (alvo && !alvo.contains(evento.relatedTarget)) escondeDica();
+  });
+
+  document.addEventListener("click", escondeDica);
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") escondeDica();
+  });
+  window.addEventListener("scroll", escondeDica, true);
+  window.addEventListener("resize", escondeDica, { passive: true });
+
   /* ---------- Ano do rodapé ---------- */
   document.querySelectorAll("[data-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());

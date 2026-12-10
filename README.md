@@ -39,6 +39,7 @@ ampara/
 ├── assets/
 │   ├── css/site.css      sistema visual, efeitos e responsivo
 │   ├── css/acessibilidade.css  barra, temas, leitura, busca e chat
+│   ├── css/icones.css    ícones Lucide em SVG (máscara CSS)
 │   ├── js/site.js        menu, reveal, magnet, filtro, formulário
 │   ├── js/acessibilidade.js    A−/A+, temas, contraste, fala e VLibras
 │   ├── js/assistente.js  chatbot determinístico em diálogo nativo
@@ -62,8 +63,15 @@ Todos leves e com respeito a `prefers-reduced-motion`:
 
 ## Acessibilidade e ferramentas
 
-- Barra com **A−/A+** (90%–150%), tema claro/escuro/sistema, alto contraste,
-  leitura fácil, ouvir página, **VLibras oficial sob demanda** e assistente.
+- Barra abaixo do cabeçalho, em uma linha no desktop, com **A−/A+**
+  (90%–150%), tema claro/escuro/sistema, alto contraste, leitura fácil,
+  ouvir página, **VLibras oficial sob demanda** e assistente.
+- **Dicas (tooltips)** nos botões, no mouse e no foco, com `role="tooltip"` e
+  `aria-describedby`; explicam o efeito de cada controle.
+- **Ícones Lucide** inline em máscara CSS, sem biblioteca de ícones no carregamento.
+- **Assistente virtual** em diálogo nativo antes do rodapé, centralizado na tela;
+  não é atendimento humano e não envia mensagens a servidor.
+- Fotos com `object-position` ajustado para manter os rostos mais centrados.
 - **Busca interna** em `busca.html`, com índice no navegador e status de
   resultados. Nada do que a pessoa digita é enviado a servidor.
 - **Assistente virtual** com respostas prontas sobre a AMPARA. Não é
