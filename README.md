@@ -63,11 +63,13 @@ Todos leves e com respeito a `prefers-reduced-motion`:
 
 ## Acessibilidade e ferramentas
 
-- Barra abaixo do cabeçalho, em uma linha no desktop, com **A−/A+**
+- Barra abaixo do cabeçalho, alinhada ao logo e em uma linha no desktop, com **A−/A+**
   (90%–150%), tema claro/escuro/sistema, alto contraste, leitura fácil,
   ouvir página, **VLibras oficial sob demanda** e assistente.
 - **Dicas (tooltips)** nos botões, no mouse e no foco, com `role="tooltip"` e
   `aria-describedby`; explicam o efeito de cada controle.
+- **Tema claro** troca as faixas verdes por verde-claro e texto escuro; o escuro
+  mantém o contraste alto.
 - **Ícones Lucide** inline em máscara CSS, sem biblioteca de ícones no carregamento.
 - **Assistente virtual** em diálogo nativo antes do rodapé, centralizado na tela;
   não é atendimento humano e não envia mensagens a servidor.

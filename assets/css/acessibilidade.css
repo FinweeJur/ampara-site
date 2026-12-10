@@ -270,6 +270,160 @@ summary,
   color: #1a0d08;
 }
 
+﻿/* ── Tema claro: as faixas verdes viram verde-claro ─────────────────── */
+:root[data-tema="claro"] {
+  --surface-green: #e1efe7;
+  color-scheme: light;
+}
+
+:root[data-tema="claro"] .hero,
+:root[data-tema="claro"] .cta,
+:root[data-tema="claro"] .territories,
+:root[data-tema="claro"] .quote-band,
+:root[data-tema="claro"] .site-footer {
+  background: var(--surface-green);
+  --focus-color: var(--green-2);
+  color: var(--ink);
+}
+
+:root[data-tema="claro"] .hero::before,
+:root[data-tema="claro"] .cta::before {
+  background-image: repeating-radial-gradient(
+    circle at 88% 18%,
+    transparent 0 36px,
+    rgba(14, 59, 51, 0.07) 36px 37px
+  );
+}
+
+:root[data-tema="claro"] .hero::after {
+  background: var(--line);
+}
+
+:root[data-tema="claro"] .hero__title,
+:root[data-tema="claro"] .cta h2,
+:root[data-tema="claro"] .territories .h2,
+:root[data-tema="claro"] .quote-band blockquote p {
+  color: var(--ink);
+}
+
+:root[data-tema="claro"] .hero__title em {
+  color: var(--green-2);
+}
+
+:root[data-tema="claro"] .hero__lead,
+:root[data-tema="claro"] .territories p {
+  color: var(--ink-2);
+}
+
+:root[data-tema="claro"] .hero__cities {
+  color: var(--muted);
+  border-top-color: var(--line);
+}
+
+:root[data-tema="claro"] .hero__cities li + li::before {
+  background: var(--line-strong);
+}
+
+:root[data-tema="claro"] .hero__cities-label,
+:root[data-tema="claro"] .hero .eyebrow,
+:root[data-tema="claro"] .cta .eyebrow,
+:root[data-tema="claro"] .quote-band .eyebrow,
+:root[data-tema="claro"] .territories .eyebrow {
+  color: var(--clay-2);
+  border-top-color: var(--line);
+}
+
+:root[data-tema="claro"] .hero__caption,
+:root[data-tema="claro"] .section-note--light,
+:root[data-tema="claro"] .footer__brand p,
+:root[data-tema="claro"] .footer__col address,
+:root[data-tema="claro"] .footer__bottom {
+  color: var(--muted);
+}
+
+:root[data-tema="claro"] .hero .btn--ghost-light,
+:root[data-tema="claro"] .cta .btn--ghost-light {
+  --btn-ink: var(--ink);
+  border-color: var(--line-strong);
+}
+
+:root[data-tema="claro"] .hero .btn--ghost-light:hover,
+:root[data-tema="claro"] .cta .btn--ghost-light:hover {
+  background: rgba(20, 33, 29, 0.05);
+  border-color: var(--ink);
+}
+
+:root[data-tema="claro"] .hero__badge {
+  border: 1px solid var(--line);
+}
+
+:root[data-tema="claro"] .quote-band__bg {
+  display: none;
+}
+
+:root[data-tema="claro"] .quote-band::before {
+  background: var(--surface-green);
+}
+
+:root[data-tema="claro"] .quote-band cite {
+  color: var(--clay-2);
+}
+
+:root[data-tema="claro"] .quote-band cite::before {
+  background: var(--clay-2);
+}
+
+:root[data-tema="claro"] .territories .eyebrow {
+  color: var(--clay-2);
+}
+
+:root[data-tema="claro"] .territories .cities li {
+  color: var(--ink);
+}
+
+:root[data-tema="claro"] .territories .cities li::before {
+  border-color: var(--green-2);
+}
+
+:root[data-tema="claro"] .territories .river {
+  color: var(--green-2);
+}
+
+:root[data-tema="claro"] .territories .river__label {
+  color: var(--green);
+}
+
+:root[data-tema="claro"] .territories .river__label span {
+  color: var(--clay-2);
+}
+
+:root[data-tema="claro"] .site-footer .brand {
+  color: var(--ink);
+}
+
+:root[data-tema="claro"] .site-footer .brand__mark {
+  color: var(--green-2);
+}
+
+:root[data-tema="claro"] .site-footer .brand__sub,
+:root[data-tema="claro"] .footer__col a,
+:root[data-tema="claro"] .footer__bottom a {
+  color: var(--ink-2);
+}
+
+:root[data-tema="claro"] .footer__col h2 {
+  color: var(--clay-2);
+}
+
+:root[data-tema="claro"] .footer__wordmark {
+  -webkit-text-stroke-color: rgba(14, 59, 51, 0.25);
+}
+
+:root[data-tema="claro"] .footer__bottom {
+  border-top-color: var(--line);
+}
+
+
 /* ── Alto contraste ───────────────────────────────────────────────────── */
 :root[data-contraste="alto"] {
   --paper: #000000;
@@ -1651,4 +1805,27 @@ h3 {
 }
 .a11y-btn {
   border-radius: 8px;
+}
+/* Alinha o conteúdo da barra ao mesmo eixo do logo e do CTA do cabeçalho. */
+.a11y-barra .wrap {
+  width: min(var(--wrap), 100% - (var(--gutter) * 2));
+  max-width: none;
+}
+.assistente {
+  z-index: 2147483000;
+  isolation: isolate;
+}
+
+.assistente::backdrop {
+  background: rgba(8, 20, 16, 0.72);
+  backdrop-filter: blur(2px);
+}
+:root[data-tema="claro"] .cta .pulse-dot,
+:root[data-tema="claro"] .quote-band .pulse-dot {
+  background: var(--clay);
+}
+
+:root[data-tema="claro"] .cta .pulse-dot::after,
+:root[data-tema="claro"] .quote-band .pulse-dot::after {
+  color: var(--clay);
 }
