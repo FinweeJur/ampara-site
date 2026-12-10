@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entre em contato | AMPARA</title>
+  <meta name="description" content="Fale com a AMPARA: dúvidas, pedidos de imprensa, pautas ou vontade de fazer parte da mobilização pela reparação na Bacia do Paraopeba.">
+  <meta name="theme-color" content="#0e3b33">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Entre em contato | AMPARA">
+  <meta property="og:description" content="Fale com a AMPARA. A sede fica em São Joaquim de Bicas, Minas Gerais.">
+  <meta property="og:image" content="assets/img/hero-reparacao.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle class="brand__ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".25"/>
+          <path d="M10 28c4.6-4 9.2-4 13.8 0s9.2 4 13.8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 34c3.6-3.2 7.4-3.2 11 0s7.4 3.2 11 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          <circle cx="24" cy="15.5" r="3" fill="currentColor"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">AMPARA</span>
+          <span class="brand__sub">Mutirão da Bacia do Paraopeba</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__link" href="atuacao.html">Atuação</a>
+        <a class="nav__link" href="noticias.html">Notícias e Notas</a>
+        <a class="nav__link" href="sobre.html">Sobre nós</a>
+        <a class="nav__link" href="contato.html" aria-current="page">Entre em contato</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="menu-mobile" hidden>
+      <a href="atuacao.html">Atuação <span aria-hidden="true">↗</span></a>
+      <a href="noticias.html">Notícias e Notas <span aria-hidden="true">↗</span></a>
+      <a href="sobre.html">Sobre nós <span aria-hidden="true">↗</span></a>
+      <a href="contato.html" aria-current="page">Entre em contato <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary" href="contato.html">Venha fazer parte</a>
+      <small>Betim · Juatuba · Igarapé · Mário Campos · Mateus Leme · São Joaquim de Bicas</small>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="pagehead" aria-labelledby="page-title">
+      <div class="wrap pagehead__inner">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Fale com a gente</p>
+        <h1 id="page-title">Entre em contato</h1>
+        <p class="lead">Dúvidas, pedidos de imprensa, pautas ou vontade de fazer parte da mobilização. Escreva para a AMPARA.</p>
+      </div>
+      <span class="pagehead__index" aria-hidden="true">05</span>
+    </section>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="wrap contact">
+        <div>
+          <h2 class="h2 mb-24" id="form-title">Envie uma mensagem</h2>
+
+          <form class="form" data-contact-form data-mailbox="contato@amparaparaopeba.org.br" action="mailto:contato@amparaparaopeba.org.br" method="post" enctype="text/plain" novalidate>
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="nome-erro">
+              <p class="field__error" id="nome-erro" hidden>Escreva o seu nome.</p>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="email-erro">
+              <p class="field__error" id="email-erro" hidden>Escreva um e-mail válido, com @.</p>
+            </div>
+
+            <div class="field">
+              <label for="telefone">Telefone <span class="text-muted label-optional">(opcional)</span></label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+            </div>
+
+            <div class="field">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option value="Quero me associar">Quero me associar</option>
+                <option value="Reparação e direitos">Reparação e direitos</option>
+                <option value="Imprensa">Imprensa</option>
+                <option value="Enviar uma pauta">Enviar uma pauta</option>
+                <option value="Outro assunto">Outro assunto</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="6" maxlength="4000" required aria-describedby="mensagem-erro"></textarea>
+              <p class="field__error" id="mensagem-erro" hidden>Escreva uma mensagem com pelo menos 10 caracteres.</p>
+            </div>
+
+            <label class="check" for="consentimento">
+              <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="consentimento-erro">
+              <span>Autorizo o uso dos meus dados apenas para que a AMPARA responda a esta mensagem.</span>
+            </label>
+            <p class="field__error" id="consentimento-erro" hidden>Marque a autorização para que possamos responder.</p>
+
+            <div>
+              <button class="btn btn--primary" type="submit" data-magnet="0.16" data-glow>Enviar mensagem</button>
+            </div>
+
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="field__hint">Este site não armazena os dados do formulário. Ao enviar, o seu aplicativo de e-mail será aberto com a mensagem pronta.</p>
+          </form>
+        </div>
+
+        <aside class="contact__aside" aria-label="Informações de contato">
+          <div class="info-card">
+            <h2>Sede</h2>
+            <address>
+              Rua Adail dos Santos Junior, nº 32<br>
+              Bairro Vale do Sol II<br>
+              São Joaquim de Bicas/MG
+            </address>
+            <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Adail%20dos%20Santos%20Junior%2C%2032%2C%20Vale%20do%20Sol%20II%2C%20S%C3%A3o%20Joaquim%20de%20Bicas%20MG" target="_blank" rel="noopener">Como chegar
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+          </div>
+
+          <div class="info-card">
+            <h2>Dados institucionais</h2>
+            <p><strong>CNPJ</strong><br>70.521.865/0001-89</p>
+            <p><strong>Registro em cartório</strong><br>08/12/2026</p>
+          </div>
+
+          <div class="info-card">
+            <h2>Antes de escrever</h2>
+            <p>Para pedidos de imprensa, escolha o assunto <strong>Imprensa</strong> e conte o prazo da sua demanda.</p>
+            <p>Para enviar uma pauta ou documento, descreva o assunto na mensagem e aguarde o retorno.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta spotlight" aria-labelledby="cta-title">
+      <div class="wrap cta__inner">
+        <p class="eyebrow"><span class="pulse-dot pulse-dot--mint" aria-hidden="true"></span> Mobilização</p>
+        <h2 id="cta-title">A reparação se constrói com participação.</h2>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="sobre.html" data-magnet="0.22" data-glow>Conheça a AMPARA</a>
+          <a class="btn btn--ghost-light" href="atuacao.html">Veja a nossa atuação</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
+            <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle class="brand__ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10 28c4.6-4 9.2-4 13.8 0s9.2 4 13.8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M13 34c3.6-3.2 7.4-3.2 11 0s7.4 3.2 11 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+              <circle cx="24" cy="15.5" r="3" fill="currentColor"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">AMPARA</span>
+              <span class="brand__sub">Mutirão da Bacia do Paraopeba</span>
+            </span>
+          </a>
+          <p>Associação privada sem fins lucrativos pela reparação integral e pelos direitos das pessoas atingidas pelo rompimento da Barragem da Mina Córrego do Feijão.</p>
+          <p>CNPJ 70.521.865/0001-89</p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h2>Navegação</h2>
+            <ul>
+              <li><a href="index.html">Página inicial</a></li>
+              <li><a href="atuacao.html">Atuação</a></li>
+              <li><a href="noticias.html">Notícias e Notas</a></li>
+              <li><a href="sobre.html">Sobre nós</a></li>
+              <li><a href="contato.html">Entre em contato</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2>Sede</h2>
+            <address>
+              Rua Adail dos Santos Junior, nº 32<br>
+              Bairro Vale do Sol II<br>
+              São Joaquim de Bicas/MG
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">AMPARA</p>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> AMPARA · Associação Mutirão da Bacia do Paraopeba</span>
+        <span>Fotografias: Nívea Magno · <a href="#conteudo">Voltar ao topo</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
