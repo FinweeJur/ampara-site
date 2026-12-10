@@ -65,8 +65,8 @@ Todos leves e com respeito a `prefers-reduced-motion`:
 3. **Notícias.** As quatro notas iniciais são institucionais. Ao publicar
    uma notícia real, copie um `.note-card` e use `data-type="noticia"`.
    Atualize também os contadores do filtro (`Todas`, `Notas`, `Notícias`).
-4. **Créditos das fotos.** O site credita **Nívea Magno**. Confirme se todos
-   os enquadramentos são dela antes de divulgar.
+4. **Créditos das fotos.** As imagens são do ato de **6 anos do crime, em
+   2025**, e o site credita **Nívea Magno** em todas as páginas.
 5. **Domínio.** O site usa caminhos relativos, então funciona em qualquer
    host (GitHub Pages, Cloudflare Pages, hospedagem própria).
 
@@ -75,6 +75,11 @@ Todos leves e com respeito a `prefers-reduced-motion`:
 Os textos institucionais vieram do material enviado pela AMPARA e estão
 reproduzidos na íntegra, com ajustes apenas de pontuação e concordância
 ("populações atingidas", "acesso a direitos").
+
+Os seis municípios citados (Betim, Juatuba, Igarapé, Mário Campos, Mateus
+Leme e São Joaquim de Bicas) são **áreas prioritárias, não um limite** de
+atuação. O site reforça isso no hero, na missão, na página de Atuação, nos
+dados institucionais e no card de notícias.
 
 ## Acessibilidade
 
