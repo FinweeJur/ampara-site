@@ -3,6 +3,13 @@
 Site institucional da **Associação Mutirão da Bacia do Paraopeba (AMPARA)**.
 Cinco páginas estáticas, sem build: HTML, CSS e JavaScript puro.
 
+## No ar
+
+- Site: <https://finweejur.github.io/ampara-site/>
+- Repositório: <https://github.com/FinweeJur/ampara-site>
+
+Cada push na branch `main` republica o site pelo GitHub Pages.
+
 ## Prévia local
 
 ```powershell
