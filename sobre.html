@@ -13,11 +13,72 @@
   <meta property="og:image" content="assets/img/hero-reparacao.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210g">
+  <noscript><style>.a11y-barra{display:none !important}</style></noscript>
+    <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add("js");
+      try {
+        var guardado = window.localStorage;
+        var escala = guardado.getItem("a11y:escala");
+        if (escala) {
+          raiz.style.setProperty("--a11y-escala", escala);
+          if (parseFloat(escala) >= 1.3) raiz.setAttribute("data-escala", "grande");
+        }
+        var tema = guardado.getItem("a11y:tema") || "sistema";
+        if (tema === "sistema") {
+          tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        }
+        raiz.setAttribute("data-tema", tema);
+        if (guardado.getItem("a11y:contraste") === "alto") raiz.setAttribute("data-contraste", "alto");
+        if (guardado.getItem("a11y:leitura") === "facil") raiz.setAttribute("data-leitura", "facil");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
+    <div class="wrap a11y-barra__inner">
+      <p class="a11y-barra__rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
+          <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        Acessibilidade
+      </p>
+      <div class="a11y-barra__controles">
+        <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="Diminuir tamanho do texto">A−</button>
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="Aumentar tamanho do texto">A+</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Alterar tema. Atual: sistema">Tema: sistema</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false">Leitura</button>
+        </div>
+        <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
+          <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta">Ouvir</button>
+          <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" hidden>Parar</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Ativar tradução em Libras com VLibras">Libras</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false">Assistente</button>
+        </div>
+      </div>
+      <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
+    </div>
+  </div>
 
   <header class="site-header" data-header>
     <div class="wrap site-header__inner">
@@ -43,6 +104,10 @@
       </nav>
 
       <div class="site-header__actions">
+        <a class="header-tool" href="busca.html" aria-label="Buscar no site">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          <span class="header-tool__texto">Buscar</span>
+        </a>
         <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
           <span></span><span></span>
@@ -55,15 +120,16 @@
       <a href="noticias.html">Notícias e Notas <span aria-hidden="true">↗</span></a>
       <a href="sobre.html" aria-current="page">Sobre nós <span aria-hidden="true">↗</span></a>
       <a href="contato.html">Entre em contato <span aria-hidden="true">↗</span></a>
+      <a href="busca.html">Buscar no site <span aria-hidden="true">↗</span></a>
       <a class="btn btn--primary" href="contato.html">Venha fazer parte</a>
       <small>Betim · Juatuba · Igarapé · Mário Campos · Mateus Leme · São Joaquim de Bicas</small>
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="pagehead" aria-labelledby="page-title">
       <div class="wrap pagehead__inner">
-        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Quem somos</p>
+        <p class="eyebrow"><span aria-hidden="true">🌱</span> Quem somos</p>
         <h1 id="page-title">Sobre nós</h1>
         <p class="lead">Associação Mutirão da Bacia do Paraopeba: quem somos, de onde viemos e por que existimos.</p>
       </div>
@@ -81,7 +147,7 @@
         </figure>
 
         <div class="split__copy reveal">
-          <p class="eyebrow">A nossa missão</p>
+          <p class="eyebrow"><span aria-hidden="true">💚</span> A nossa missão</p>
           <h2 class="h2" id="missao-title">Uma associação das pessoas atingidas, para as pessoas atingidas.</h2>
           <div class="prose">
             <p class="dropcap">A AMPARA é uma associação privada que não visa lucro e tem como missão contribuir para o fortalecimento, a autonomia, a organização e a promoção dos direitos das pessoas atingidas pelo rompimento da Barragem da Mina Córrego do Feijão, especialmente nos municípios de Betim, Juatuba, Igarapé, Mário Campos, Mateus Leme e São Joaquim de Bicas, considerando a diversidade dos danos, modos de vida, territórios, identidades e especificidades dos diferentes grupos e comunidades atingidas.</p>
@@ -95,7 +161,7 @@
     <section class="section section--tint" id="nome" aria-labelledby="nome-title">
       <div class="wrap editorial">
         <div class="editorial__aside reveal">
-          <p class="eyebrow">O nome</p>
+          <p class="eyebrow"><span aria-hidden="true">💧</span> O nome</p>
           <h2 class="h2" id="nome-title">De onde vem o nome Ampara e Mutirão?</h2>
           <p>Duas palavras que dizem o que somos e como trabalhamos.</p>
           <figure>
@@ -127,7 +193,7 @@
     <section class="section" id="historia" aria-labelledby="historia-title">
       <div class="wrap split split--reverse">
         <div class="split__copy reveal">
-          <p class="eyebrow">Nossa história</p>
+          <p class="eyebrow"><span aria-hidden="true">✊</span> Nossa história</p>
           <h2 class="h2" id="historia-title">Fazer de outro modo.</h2>
           <div class="prose">
             <p>A AMPARA se propõe a fazer de outro modo, construir uma reparação justa e integral com participação social e controle popular, com protagonismo de quem está no território, de quem passou pelas dores e dificuldades da lentidão, do descaso, da violação de direitos, mas seguiu em frente, se apoiou um no outro, inspirado na força das mulheres atingidas, que são a maioria na luta por direitos dos atingidos por barragens.</p>
@@ -151,7 +217,7 @@
     <section class="section section--tint" id="dados" aria-labelledby="dados-title">
       <div class="wrap split">
         <div class="split__copy reveal">
-          <p class="eyebrow">Dados institucionais</p>
+          <p class="eyebrow"><span aria-hidden="true">🧾</span> Dados institucionais</p>
           <h2 class="h2" id="dados-title">Quem somos no papel.</h2>
           <p class="lead">A AMPARA é uma associação privada sem fins lucrativos, com sede em São Joaquim de Bicas, Minas Gerais.</p>
           <p class="section-note">As cidades listadas são áreas prioritárias, não um limite de atuação.</p>
@@ -167,8 +233,8 @@
             <dd>70.521.865/0001-89</dd>
           </div>
           <div>
-            <dt>Registro em cartório</dt>
-            <dd>08/12/2026</dd>
+            <dt>Criação</dt>
+            <dd>2026</dd>
           </div>
           <div>
             <dt>Sede</dt>
@@ -216,17 +282,18 @@
 
         <div class="footer__cols">
           <div class="footer__col">
-            <h2>Navegação</h2>
+            <h2><span aria-hidden="true">🧭</span> Navegação</h2>
             <ul>
               <li><a href="index.html">Página inicial</a></li>
               <li><a href="atuacao.html">Atuação</a></li>
               <li><a href="noticias.html">Notícias e Notas</a></li>
               <li><a href="sobre.html">Sobre nós</a></li>
               <li><a href="contato.html">Entre em contato</a></li>
+              <li><a href="acessibilidade.html">Acessibilidade</a></li>
             </ul>
           </div>
           <div class="footer__col">
-            <h2>Sede</h2>
+            <h2><span aria-hidden="true">📍</span> Sede</h2>
             <address>
               Rua Adail dos Santos Junior, nº 32<br>
               Bairro Vale do Sol II<br>
@@ -240,11 +307,13 @@
 
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> AMPARA · Associação Mutirão da Bacia do Paraopeba</span>
-        <span>Fotografias: Nívea Magno · <a href="#conteudo">Voltar ao topo</a></span>
+        <span><span aria-hidden="true">📷</span> Fotografias: Nívea Magno · <a href="#conteudo">Voltar ao topo</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=20261210g" defer></script>
+  <script src="assets/js/acessibilidade.js?v=20261210g" defer></script>
+  <script src="assets/js/assistente.js?v=20261210g" defer></script>
 </body>
 </html>

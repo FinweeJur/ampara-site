@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Acessibilidade | AMPARA</title>
+  <meta name="description" content="Declaração de acessibilidade da AMPARA: barra com A-/A+, tema claro e escuro, alto contraste, leitura fácil, ouvir página, VLibras, busca e assistente virtual.">
+  <meta name="theme-color" content="#0e3b33">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Acessibilidade | AMPARA">
+  <meta property="og:description" content="Declaração de acessibilidade da AMPARA: barra com A-/A+, tema claro e escuro, alto contraste, leitura fácil, ouvir página, VLibras, busca e assistente virtual.">
+  <meta property="og:image" content="assets/img/hero-reparacao.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210g">
+  <noscript><style>.a11y-barra{display:none !important}</style></noscript>
+    <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add("js");
+      try {
+        var guardado = window.localStorage;
+        var escala = guardado.getItem("a11y:escala");
+        if (escala) {
+          raiz.style.setProperty("--a11y-escala", escala);
+          if (parseFloat(escala) >= 1.3) raiz.setAttribute("data-escala", "grande");
+        }
+        var tema = guardado.getItem("a11y:tema") || "sistema";
+        if (tema === "sistema") {
+          tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        }
+        raiz.setAttribute("data-tema", tema);
+        if (guardado.getItem("a11y:contraste") === "alto") raiz.setAttribute("data-contraste", "alto");
+        if (guardado.getItem("a11y:leitura") === "facil") raiz.setAttribute("data-leitura", "facil");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
+    <div class="wrap a11y-barra__inner">
+      <p class="a11y-barra__rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
+          <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        Acessibilidade
+      </p>
+      <div class="a11y-barra__controles">
+        <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="Diminuir tamanho do texto">A−</button>
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="Aumentar tamanho do texto">A+</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Alterar tema. Atual: sistema">Tema: sistema</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false">Leitura</button>
+        </div>
+        <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
+          <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta">Ouvir</button>
+          <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" hidden>Parar</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Ativar tradução em Libras com VLibras">Libras</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false">Assistente</button>
+        </div>
+      </div>
+      <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle class="brand__ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".25"/>
+          <path d="M10 28c4.6-4 9.2-4 13.8 0s9.2 4 13.8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 34c3.6-3.2 7.4-3.2 11 0s7.4 3.2 11 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          <circle cx="24" cy="15.5" r="3" fill="currentColor"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">AMPARA</span>
+          <span class="brand__sub">Mutirão da Bacia do Paraopeba</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__link" href="atuacao.html">Atuação</a>
+        <a class="nav__link" href="noticias.html">Notícias e Notas</a>
+        <a class="nav__link" href="sobre.html">Sobre nós</a>
+        <a class="nav__link" href="contato.html">Entre em contato</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-tool" href="busca.html" aria-label="Buscar no site">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          <span class="header-tool__texto">Buscar</span>
+        </a>
+        <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="menu-mobile" hidden>
+      <a href="atuacao.html">Atuação <span aria-hidden="true">↗</span></a>
+      <a href="noticias.html">Notícias e Notas <span aria-hidden="true">↗</span></a>
+      <a href="sobre.html">Sobre nós <span aria-hidden="true">↗</span></a>
+      <a href="contato.html">Entre em contato <span aria-hidden="true">↗</span></a>
+      <a href="busca.html">Buscar no site <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary" href="contato.html">Venha fazer parte</a>
+      <small>Betim · Juatuba · Igarapé · Mário Campos · Mateus Leme · São Joaquim de Bicas</small>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="pagehead" aria-labelledby="page-title">
+      <div class="wrap pagehead__inner">
+        <p class="eyebrow"><span aria-hidden="true">♿</span> Para todas as pessoas</p>
+        <h1 id="page-title">Acessibilidade</h1>
+        <p class="lead">O compromisso da AMPARA com um site que funcione no teclado, no celular, no zoom e com tecnologia assistiva.</p>
+      </div>
+      <span class="pagehead__index" aria-hidden="true">07</span>
+    </section>
+
+    <section class="section" aria-labelledby="compromisso-title">
+      <div class="wrap split">
+        <div class="split__copy">
+          <p class="eyebrow"><span aria-hidden="true">🤝</span> Compromisso</p>
+          <h2 class="h2" id="compromisso-title">Um site para ser usado por todas as pessoas.</h2>
+          <div class="prose">
+            <p>A AMPARA adota como piso a <strong>WCAG 2.2 nível AA</strong> e alinha o site à <strong>ABNT NBR 17225</strong> e ao <strong>eMAG</strong>. Acessibilidade aqui não é um botão no canto: é a página inteira funcionar com teclado, leitor de tela, zoom, contraste, celular e conexão lenta.</p>
+            <p>Os recursos da barra são um apoio. Eles não substituem HTML correto, textos alternativos, foco visível e uma estrutura de títulos bem feita.</p>
+          </div>
+          <p class="section-note">Última revisão: 10/12/2026. Esta declaração será atualizada a cada mudança relevante no site.</p>
+        </div>
+
+        <dl class="data-list">
+          <div>
+            <dt>Padrão</dt>
+            <dd>WCAG 2.2 nível AA, ABNT NBR 17225 e eMAG</dd>
+          </div>
+          <div>
+            <dt>Recursos</dt>
+            <dd>Barra com A−/A+, tema, contraste, leitura fácil, ouvir página, VLibras e assistente virtual</dd>
+          </div>
+          <div>
+            <dt>Busca e assistente</dt>
+            <dd>Busca no navegador e respostas prontas, sem enviar dados a servidores</dd>
+          </div>
+          <div>
+            <dt>Contato</dt>
+            <dd><a href="contato.html">Formulário de contato</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="recursos" aria-labelledby="recursos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span aria-hidden="true">🧰</span> Recursos</p>
+          <h2 class="h2" id="recursos-title">O que está disponível.</h2>
+        </div>
+
+        <div class="news-grid">
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">🔠</span> Barra</span></div>
+              <h3>Tamanho do texto e tema</h3>
+              <p>A− e A+ ajustam o texto de 90% a 150%. O tema alterna claro, escuro e sistema, e a escolha fica salva no navegador.</p>
+            </div>
+          </article>
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">◐</span> Contraste</span></div>
+              <h3>Alto contraste</h3>
+              <p>Fundo preto, texto branco e destaques amarelos com contraste acima de 7:1.</p>
+            </div>
+          </article>
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">📖</span> Leitura</span></div>
+              <h3>Leitura fácil</h3>
+              <p>Fonte legível, mais espaçamento entre letras e linhas, e linhas curtas para reduzir o esforço de leitura.</p>
+            </div>
+          </article>
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">🔊</span> Áudio</span></div>
+              <h3>Ouvir página</h3>
+              <p>Leitura em voz alta do conteúdo principal, com pausar, retomar e parar.</p>
+            </div>
+          </article>
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">🤟</span> Libras</span></div>
+              <h3>VLibras do gov.br</h3>
+              <p>Tradução automática para Libras, carregada sob demanda pelo botão Libras da barra.</p>
+            </div>
+          </article>
+          <article class="note-card">
+            <div class="note-card__link">
+              <div class="note-card__meta"><span class="tag"><span aria-hidden="true">🔎</span> Encontrar</span></div>
+              <h3>Busca e assistente virtual</h3>
+              <p>A busca indexa as páginas do site. O assistente responde dúvidas frequentes com conteúdo da AMPARA.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leitura" aria-labelledby="leitura-title">
+      <div class="wrap editorial">
+        <div class="editorial__aside">
+          <p class="eyebrow"><span aria-hidden="true">📖</span> Leitura</p>
+          <h2 class="h2" id="leitura-title">Leitura fácil é preferência, não tratamento.</h2>
+          <p>O modo não promete cura nem diagnostica dislexia. Ele só deixa a leitura mais confortável.</p>
+        </div>
+        <div class="prose">
+          <p>Para ativar, use o botão <strong>Leitura fácil</strong> na barra de acessibilidade. O site passa a usar uma fonte sem serifa, espaçamento maior e linhas de até 65 caracteres. A preferência fica salva no navegador.</p>
+          <p>Se você usa outro estilo de leitura, o navegador e o sistema operacional continuam no comando: zoom, contraste do sistema, escala de fonte e extensões de leitura funcionam junto com o site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="ouvir" aria-labelledby="ouvir-title">
+      <div class="wrap editorial">
+        <div class="editorial__aside">
+          <p class="eyebrow"><span aria-hidden="true">🔊</span> Áudio</p>
+          <h2 class="h2" id="ouvir-title">Ouvir página.</h2>
+          <p>O recurso usa a voz do seu navegador. Nenhum áudio é gravado ou enviado.</p>
+        </div>
+        <div class="prose">
+          <p>O botão <strong>Ouvir</strong> lê apenas o conteúdo principal, sem a barra de ferramentas. Durante a leitura, o mesmo botão vira <strong>Pausar</strong> ou <strong>Retomar</strong>, e o botão <strong>Parar</strong> encerra. A leitura também para quando você troca de aba ou sai da página.</p>
+          <p>Se o seu navegador não oferecer leitura em voz alta, o grupo de áudio desaparece da barra. Nesse caso, use o leitor de tela do seu sistema, como NVDA, VoiceOver ou TalkBack.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vlibras" aria-labelledby="vlibras-title">
+      <div class="wrap editorial">
+        <div class="editorial__aside">
+          <p class="eyebrow"><span aria-hidden="true">🤟</span> Libras</p>
+          <h2 class="h2" id="vlibras-title">VLibras do gov.br.</h2>
+          <p>Plugin oficial, carregado sob demanda para não pesar a página.</p>
+        </div>
+        <div class="prose">
+          <p>O botão <strong>Libras</strong> carrega o plugin oficial do VLibras, do governo federal, e abre o tradutor automático. Depois de carregado, o botão flutuante do VLibras permite abrir e fechar o painel.</p>
+          <p class="section-note">O VLibras é uma tradução automática. Ele <strong>não substitui intérprete humano</strong> em eventos ao vivo, aulas, assembleias ou audiências. Para esses casos, a AMPARA deve contratar intérprete de Libras.</p>
+          <p>O plugin depende de conexão com a internet e é mantido pelo gov.br. Se ele não carregar, a barra informa o erro e o restante do site continua funcionando.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="busca" aria-labelledby="busca-title">
+      <div class="wrap editorial">
+        <div class="editorial__aside">
+          <p class="eyebrow"><span aria-hidden="true">🔎</span> Busca e assistente</p>
+          <h2 class="h2" id="busca-title">Encontrar sem enviar dados.</h2>
+          <p>Busca e assistente rodam no navegador, sem servidor e sem custo.</p>
+        </div>
+        <div class="prose">
+          <p>A <a href="busca.html">busca</a> pesquisa títulos, descrições e palavras-chave das páginas. O <strong>assistente virtual</strong>, no botão <strong>Assistente</strong> da barra de acessibilidade, responde dúvidas frequentes com respostas prontas sobre a AMPARA. Ele não é atendimento humano e não dá orientação jurídica.</p>
+          <p>O que você digita fica apenas na página e não é enviado para servidores. Para falar com uma pessoa, use o <a href="contato.html">formulário de contato</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitacoes" aria-labelledby="limitacoes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span aria-hidden="true">🔍</span> Transparência</p>
+          <h2 class="h2" id="limitacoes-title">Limitações conhecidas.</h2>
+        </div>
+        <div class="prose">
+          <ul class="definition-list">
+            <li>O VLibras depende do serviço do gov.br e da conexão com a internet.</li>
+            <li>As fotos têm texto alternativo, mas o site ainda não oferece audiodescrição das imagens.</li>
+            <li>O formulário de contato abre o aplicativo de e-mail do visitante; não há envio direto por servidor.</li>
+            <li>A busca e o assistente virtual usam conteúdo estático e podem não cobrir assuntos novos.</li>
+            <li>Testes com leitor de tela NVDA ou VoiceOver devem ser repetidos a cada publicação.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="barreiras" aria-labelledby="barreiras-title">
+      <div class="wrap split">
+        <div class="split__copy">
+          <p class="eyebrow"><span aria-hidden="true">💬</span> Fale com a gente</p>
+          <h2 class="h2" id="barreiras-title">Encontrou uma barreira?</h2>
+          <div class="prose">
+            <p>Descreva a página, o que você tentou fazer e a tecnologia assistiva que estava usando. Isso ajuda a corrigir o problema com precisão.</p>
+            <p>Você pode escrever pelo <a href="contato.html">formulário de contato</a> ou vir à sede:</p>
+          </div>
+          <p><a class="btn btn--green" href="contato.html" data-magnet="0.2">Reportar uma barreira</a></p>
+        </div>
+        <div class="info-card">
+          <h3><span aria-hidden="true">📍</span> Sede</h3>
+          <address>
+            Rua Adail dos Santos Junior, nº 32<br>
+            Bairro Vale do Sol II<br>
+            São Joaquim de Bicas/MG
+          </address>
+          <p>O retorno é feito pelo mesmo canal da mensagem.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta spotlight" aria-labelledby="cta-title">
+      <div class="wrap cta__inner">
+        <p class="eyebrow"><span class="pulse-dot pulse-dot--mint" aria-hidden="true"></span> Mobilização</p>
+        <h2 id="cta-title">Acessibilidade também é participação.</h2>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="contato.html" data-magnet="0.22" data-glow>Falar com a AMPARA</a>
+          <a class="btn btn--ghost-light" href="busca.html">Buscar no site</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Rodapé">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
+            <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle class="brand__ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10 28c4.6-4 9.2-4 13.8 0s9.2 4 13.8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M13 34c3.6-3.2 7.4-3.2 11 0s7.4 3.2 11 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+              <circle cx="24" cy="15.5" r="3" fill="currentColor"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">AMPARA</span>
+              <span class="brand__sub">Mutirão da Bacia do Paraopeba</span>
+            </span>
+          </a>
+          <p>Associação privada sem fins lucrativos pela reparação integral e pelos direitos das pessoas atingidas pelo rompimento da Barragem da Mina Córrego do Feijão.</p>
+          <p>CNPJ 70.521.865/0001-89</p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h2><span aria-hidden="true">🧭</span> Navegação</h2>
+            <ul>
+              <li><a href="index.html">Página inicial</a></li>
+              <li><a href="atuacao.html">Atuação</a></li>
+              <li><a href="noticias.html">Notícias e Notas</a></li>
+              <li><a href="sobre.html">Sobre nós</a></li>
+              <li><a href="contato.html">Entre em contato</a></li>
+              <li><a href="acessibilidade.html">Acessibilidade</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2><span aria-hidden="true">📍</span> Sede</h2>
+            <address>
+              Rua Adail dos Santos Junior, nº 32<br>
+              Bairro Vale do Sol II<br>
+              São Joaquim de Bicas/MG
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">AMPARA</p>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> AMPARA · Associação Mutirão da Bacia do Paraopeba</span>
+        <span><span aria-hidden="true">📷</span> Fotografias: Nívea Magno · <a href="#conteudo">Voltar ao topo</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js?v=20261210g" defer></script>
+  <script src="assets/js/acessibilidade.js?v=20261210g" defer></script>
+  <script src="assets/js/assistente.js?v=20261210g" defer></script>
+</body>
+</html>

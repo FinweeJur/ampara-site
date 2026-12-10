@@ -1,7 +1,7 @@
-﻿/* ==========================================================================
-   AMPARA â€” AssociaÃ§Ã£o MutirÃ£o da Bacia do Paraopeba
-   Sistema visual: papel, Ã¡gua e barro.
-   Tipografia: Zodiak (display) + Satoshi (texto) â€” Fontshare.
+/* ==========================================================================
+   AMPARA — Associação Mutirão da Bacia do Paraopeba
+   Sistema visual: papel, água e barro.
+   Tipografia: Zodiak (display) + Satoshi (texto) — Fontshare.
    ========================================================================== */
 
 /* ---------- Fontes ---------- */
@@ -195,7 +195,7 @@ div[id] {
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
-/* ---------- UtilitÃ¡rios ---------- */
+/* ---------- Utilitários ---------- */
 .wrap {
   width: min(var(--wrap), 100% - (var(--gutter) * 2));
   margin-inline: auto;
@@ -313,7 +313,7 @@ div[id] {
   max-width: 20ch;
 }
 
-/* ---------- BotÃµes e links ---------- */
+/* ---------- Botões e links ---------- */
 .btn {
   --btn-bg: var(--green);
   --btn-ink: var(--cream);
@@ -545,7 +545,7 @@ body.menu-open {
   opacity: 1;
 }
 
-/* ---------- CabeÃ§alho ---------- */
+/* ---------- Cabeçalho ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -939,7 +939,7 @@ body.menu-open {
   display: none;
 }
 
-/* ---------- Split mÃ­dia + texto ---------- */
+/* ---------- Split mídia + texto ---------- */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -1042,7 +1042,7 @@ body.menu-open {
   line-height: 1;
 }
 
-/* ---------- PrincÃ­pios ---------- */
+/* ---------- Princípios ---------- */
 .principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1120,7 +1120,7 @@ body.menu-open {
   transform: translate(3px, -3px);
 }
 
-/* ---------- Faixa de citaÃ§Ã£o ---------- */
+/* ---------- Faixa de citação ---------- */
 .quote-band {
   position: relative;
   isolation: isolate;
@@ -1259,7 +1259,7 @@ body.menu-open {
   font-style: italic;
 }
 
-/* ---------- NotÃ­cias ---------- */
+/* ---------- Notícias ---------- */
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1406,7 +1406,7 @@ body.menu-open {
   margin-top: clamp(26px, 3.4vw, 40px);
 }
 
-/* ---------- CabeÃ§alho de pÃ¡gina ---------- */
+/* ---------- Cabeçalho de página ---------- */
 .pagehead {
   position: relative;
   padding-block: clamp(52px, 7vw, 92px) clamp(40px, 5vw, 60px);
@@ -1460,7 +1460,7 @@ body.menu-open {
   user-select: none;
 }
 
-/* ---------- AtuaÃ§Ã£o ---------- */
+/* ---------- Atuação ---------- */
 .frentes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1722,7 +1722,7 @@ body.menu-open {
   margin-top: clamp(20px, 5vw, 56px);
 }
 
-/* ---------- NotÃ­cias ---------- */
+/* ---------- Notícias ---------- */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1937,7 +1937,7 @@ body.menu-open {
   color: var(--muted);
 }
 
-/* ---------- RodapÃ© ---------- */
+/* ---------- Rodapé ---------- */
 .site-footer {
   background: var(--green);
   color: var(--cream);

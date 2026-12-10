@@ -1,22 +1,83 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PÃ¡gina nÃ£o encontrada | AMPARA</title>
-  <meta name="description" content="A pÃ¡gina que vocÃª procura nÃ£o existe ou mudou de endereÃ§o.">
+  <title>Página não encontrada | AMPARA</title>
+  <meta name="description" content="A página que você procura não existe ou mudou de endereço.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0e3b33">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/acessibilidade.css?v=20261210g">
+  <noscript><style>.a11y-barra{display:none !important}</style></noscript>
+    <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add("js");
+      try {
+        var guardado = window.localStorage;
+        var escala = guardado.getItem("a11y:escala");
+        if (escala) {
+          raiz.style.setProperty("--a11y-escala", escala);
+          if (parseFloat(escala) >= 1.3) raiz.setAttribute("data-escala", "grande");
+        }
+        var tema = guardado.getItem("a11y:tema") || "sistema";
+        if (tema === "sistema") {
+          tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        }
+        raiz.setAttribute("data-tema", tema);
+        if (guardado.getItem("a11y:contraste") === "alto") raiz.setAttribute("data-contraste", "alto");
+        if (guardado.getItem("a11y:leitura") === "facil") raiz.setAttribute("data-leitura", "facil");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="a11y-barra" role="region" aria-label="Ferramentas de acessibilidade">
+    <div class="wrap a11y-barra__inner">
+      <p class="a11y-barra__rotulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <circle cx="12" cy="7.7" r="1.6" fill="currentColor"></circle>
+          <path d="M12 10.2v4M8.4 11.3l3.6.7 3.6-.7M12 14.2l-2.1 3.1M12 14.2l2.1 3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        Acessibilidade
+      </p>
+      <div class="a11y-barra__controles">
+        <div class="a11y-barra__grupo" role="group" aria-label="Tamanho do texto">
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="diminuir" aria-label="Diminuir tamanho do texto">A−</button>
+          <button class="a11y-btn a11y-btn--texto" type="button" data-a11y="aumentar" aria-label="Aumentar tamanho do texto">A+</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="tema" aria-label="Alterar tema. Atual: sistema">Tema: sistema</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="contraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="leitura" aria-pressed="false">Leitura</button>
+        </div>
+        <div class="a11y-barra__grupo a11y-fala" role="group" aria-label="Ouvir página">
+          <button class="a11y-btn" type="button" data-a11y="ouvir" aria-label="Ouvir a página em voz alta">Ouvir</button>
+          <button class="a11y-btn" type="button" data-a11y="parar" aria-label="Parar leitura" hidden>Parar</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-a11y="vlibras" aria-pressed="false" aria-label="Ativar tradução em Libras com VLibras">Libras</button>
+        </div>
+        <div class="a11y-barra__grupo">
+          <button class="a11y-btn" type="button" data-assistente-abrir aria-haspopup="dialog" aria-controls="assistente" aria-expanded="false">Assistente</button>
+        </div>
+      </div>
+      <span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span>
+    </div>
+  </div>
 
   <header class="site-header" data-header>
     <div class="wrap site-header__inner">
-      <a class="brand" href="index.html" aria-label="AMPARA, MutirÃ£o da Bacia do Paraopeba â€” pÃ¡gina inicial">
+      <a class="brand" href="index.html" aria-label="AMPARA, Mutirão da Bacia do Paraopeba — página inicial">
         <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <circle class="brand__ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
           <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="0.8" opacity=".25"/>
@@ -26,18 +87,22 @@
         </svg>
         <span class="brand__text">
           <span class="brand__name">AMPARA</span>
-          <span class="brand__sub">MutirÃ£o da Bacia do Paraopeba</span>
+          <span class="brand__sub">Mutirão da Bacia do Paraopeba</span>
         </span>
       </a>
 
       <nav class="nav" aria-label="Principal">
-        <a class="nav__link" href="atuacao.html">AtuaÃ§Ã£o</a>
-        <a class="nav__link" href="noticias.html">NotÃ­cias e Notas</a>
-        <a class="nav__link" href="sobre.html">Sobre nÃ³s</a>
+        <a class="nav__link" href="atuacao.html">Atuação</a>
+        <a class="nav__link" href="noticias.html">Notícias e Notas</a>
+        <a class="nav__link" href="sobre.html">Sobre nós</a>
         <a class="nav__link" href="contato.html">Entre em contato</a>
       </nav>
 
       <div class="site-header__actions">
+        <a class="header-tool" href="busca.html" aria-label="Buscar no site">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          <span class="header-tool__texto">Buscar</span>
+        </a>
         <a class="btn btn--sm btn--primary" href="contato.html" data-magnet="0.24">Venha fazer parte</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-nav-toggle>
           <span></span><span></span>
@@ -46,22 +111,23 @@
     </div>
 
     <div class="mobile-nav" id="menu-mobile" hidden>
-      <a href="atuacao.html">AtuaÃ§Ã£o <span aria-hidden="true">â†—</span></a>
-      <a href="noticias.html">NotÃ­cias e Notas <span aria-hidden="true">â†—</span></a>
-      <a href="sobre.html">Sobre nÃ³s <span aria-hidden="true">â†—</span></a>
-      <a href="contato.html">Entre em contato <span aria-hidden="true">â†—</span></a>
+      <a href="atuacao.html">Atuação <span aria-hidden="true">↗</span></a>
+      <a href="noticias.html">Notícias e Notas <span aria-hidden="true">↗</span></a>
+      <a href="sobre.html">Sobre nós <span aria-hidden="true">↗</span></a>
+      <a href="contato.html">Entre em contato <span aria-hidden="true">↗</span></a>
+      <a href="busca.html">Buscar no site <span aria-hidden="true">↗</span></a>
       <a class="btn btn--primary" href="contato.html">Venha fazer parte</a>
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="pagehead" aria-labelledby="page-title">
       <div class="wrap pagehead__inner">
-        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Erro 404</p>
-        <h1 id="page-title">Esta pÃ¡gina nÃ£o existe.</h1>
-        <p class="lead">O endereÃ§o mudou ou foi digitado errado. Mas a luta continua logo ali.</p>
+        <p class="eyebrow"><span aria-hidden="true">🧭</span> Erro 404</p>
+        <h1 id="page-title">Esta página não existe.</h1>
+        <p class="lead">O endereço mudou ou foi digitado errado. Mas a luta continua logo ali.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="index.html" data-magnet="0.2">Voltar para o inÃ­cio</a>
+          <a class="btn btn--primary" href="index.html" data-magnet="0.2">Voltar para o início</a>
           <a class="btn btn--ghost" href="contato.html">Falar com a AMPARA</a>
         </div>
       </div>
@@ -73,26 +139,26 @@
         <div class="news-grid">
           <article class="note-card">
             <a class="note-card__link" href="atuacao.html">
-              <div class="note-card__meta"><span class="tag">ConheÃ§a</span></div>
-              <h2>AtuaÃ§Ã£o</h2>
+              <div class="note-card__meta"><span class="tag">Conheça</span></div>
+              <h2>Atuação</h2>
               <p>Os nove compromissos que orientam a AMPARA na Bacia do Paraopeba.</p>
-              <span class="link-arrow">Abrir pÃ¡gina</span>
+              <span class="link-arrow">Abrir página</span>
             </a>
           </article>
           <article class="note-card">
             <a class="note-card__link" href="noticias.html">
-              <div class="note-card__meta"><span class="tag">ConheÃ§a</span></div>
-              <h2>NotÃ­cias e Notas</h2>
-              <p>Notas institucionais e a palavra da associaÃ§Ã£o sobre a reparaÃ§Ã£o.</p>
-              <span class="link-arrow">Abrir pÃ¡gina</span>
+              <div class="note-card__meta"><span class="tag">Conheça</span></div>
+              <h2>Notícias e Notas</h2>
+              <p>Notas institucionais e a palavra da associação sobre a reparação.</p>
+              <span class="link-arrow">Abrir página</span>
             </a>
           </article>
           <article class="note-card">
             <a class="note-card__link" href="sobre.html">
-              <div class="note-card__meta"><span class="tag">ConheÃ§a</span></div>
-              <h2>Sobre nÃ³s</h2>
-              <p>A missÃ£o, a histÃ³ria e o significado do nome Ampara e MutirÃ£o.</p>
-              <span class="link-arrow">Abrir pÃ¡gina</span>
+              <div class="note-card__meta"><span class="tag">Conheça</span></div>
+              <h2>Sobre nós</h2>
+              <p>A missão, a história e o significado do nome Ampara e Mutirão.</p>
+              <span class="link-arrow">Abrir página</span>
             </a>
           </article>
         </div>
@@ -100,17 +166,19 @@
     </section>
   </main>
 
-  <footer class="site-footer" aria-label="RodapÃ©">
+  <footer class="site-footer" aria-label="Rodapé">
     <div class="wrap">
       <p class="footer__wordmark" aria-hidden="true">AMPARA</p>
       <div class="footer__bottom">
-        <span>Â© <span data-year>2026</span> AMPARA Â· AssociaÃ§Ã£o MutirÃ£o da Bacia do Paraopeba</span>
-        <span>Fotografias: NÃ­vea Magno Â· <a href="index.html">PÃ¡gina inicial</a></span>
+        <span>© <span data-year>2026</span> AMPARA · Associação Mutirão da Bacia do Paraopeba</span>
+        <span>Fotografias: Nívea Magno · <a href="index.html">Página inicial</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=20261210g" defer></script>
+  <script src="assets/js/acessibilidade.js?v=20261210g" defer></script>
+  <script src="assets/js/assistente.js?v=20261210g" defer></script>
 </body>
 </html>
 
