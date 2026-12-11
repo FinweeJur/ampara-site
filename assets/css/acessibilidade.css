@@ -244,17 +244,20 @@ summary,
 :root[data-tema="escuro"] .field input,
 :root[data-tema="escuro"] .field select,
 :root[data-tema="escuro"] .field textarea {
-  background: rgba(255, 255, 255, 0.04);
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
 :root[data-tema="escuro"] .field input:focus,
 :root[data-tema="escuro"] .field select:focus,
 :root[data-tema="escuro"] .field textarea:focus {
-  background: #0a100d;
+  background-color: #0a100d;
 }
 
 :root[data-tema="escuro"] .field select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23f2f0e8' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
 }
 
 :root[data-tema="escuro"] .form__status {
@@ -565,9 +568,16 @@ summary,
 :root[data-contraste="alto"] .field textarea,
 :root[data-contraste="alto"] .busca__campo input,
 :root[data-contraste="alto"] .assistente__form input {
-  background: #000000;
+  background-color: #000000;
   color: #ffffff;
   border-color: #ffffff;
+}
+
+:root[data-contraste="alto"] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23ffdf00' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
 }
 
 :root[data-contraste="alto"] .field input:focus,
