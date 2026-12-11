@@ -1860,3 +1860,15 @@ h3 {
     flex: 0 0 auto;
   }
 }
+/* Alto contraste com o tema claro ligado: a frase em itálico do herói
+   e os elementos do mapa não podem herdar preto sobre fundo preto. */
+:root[data-contraste="alto"] .hero__title em,
+:root[data-contraste="alto"] .territories .river,
+:root[data-contraste="alto"] .territories .river__label,
+:root[data-contraste="alto"] .territories .river__label span {
+  color: #ffdf00;
+}
+
+:root[data-contraste="alto"] .territories .cities li::before {
+  border-color: #ffdf00;
+}
