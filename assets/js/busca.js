@@ -14,7 +14,7 @@
     },
     {
       titulo: "Quem somos",
-      descricao: "A AMPARA é uma associação sem fins lucrativos das pessoas atingidas pelo rompimento da Barragem da Mina Córrego do Feijão.",
+      descricao: "Somos muitas, somos muitos: a história de quem se organiza desde 2019 na luta por direitos na Bacia do Paraopeba.",
       url: "index.html",
       chaves: "associacao missao quem somos atingidas rompimento vale",
     },
@@ -56,7 +56,7 @@
     },
     {
       titulo: "De onde vem o nome Ampara e Mutirão",
-      descricao: "Amparar é dar apoio e proteção. Mutirão é auto organização, resistência e esperança.",
+      descricao: "Amparar é solidariedade, não caridade. Mutirão é prática ancestral de organização coletiva.",
       url: "sobre.html#nome",
       chaves: "nome amparar mutirao paulo freire esperancar significado",
     },

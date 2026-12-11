@@ -58,7 +58,7 @@
     {
       chaves: ["nome", "amparar", "mutirao", "freire", "esperancar"],
       resposta:
-        "Amparar é dar apoio, proteção e sustentação. Mutirão é auto organização, resistência e esperança. O nome reúne as duas ideias que orientam a associação.",
+        "Amparar, para a AMPARA, é solidariedade, não caridade: construir redes de apoio e fortalecer autonomias. Mutirão é prática ancestral de organização coletiva, em que cada pessoa contribui com o que sabe e pode. O nome reúne as duas ideias.",
       links: [{ texto: "Ler a história do nome", href: "sobre.html#nome" }],
     },
     {
