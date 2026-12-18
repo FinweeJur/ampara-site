@@ -31,10 +31,10 @@
       chaves: "reparacao integral danos vale crime rompimento",
     },
     {
-      titulo: "Territórios e áreas prioritárias",
-      descricao: "Betim, Juatuba, Igarapé, Mário Campos, Mateus Leme e São Joaquim de Bicas: áreas prioritárias, não um limite.",
+      titulo: "Territórios da bacia",
+      descricao: "A AMPARA se organiza com as pessoas atingidas ao longo da Bacia do Paraopeba e da Represa de Três Marias.",
       url: "atuacao.html#territorios",
-      chaves: "territorios municipios betim juatuba igarape mario campos mateus leme sao joaquim bicas bacia",
+      chaves: "territorios bacia paraopeba represa tres marias",
     },
     {
       titulo: "Gente da bacia",
@@ -68,7 +68,7 @@
     },
     {
       titulo: "Dados institucionais",
-      descricao: "Razão social, CNPJ, criação, sede e áreas prioritárias.",
+      descricao: "Razão social, CNPJ, criação e sede.",
       url: "sobre.html#dados",
       chaves: "dados cnpj criacao sede razao social documento",
     },

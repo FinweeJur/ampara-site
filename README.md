@@ -105,10 +105,9 @@ Os textos institucionais vieram do material enviado pela AMPARA e estão
 reproduzidos na íntegra, com ajustes apenas de pontuação e concordância
 ("populações atingidas", "acesso a direitos").
 
-Os seis municípios citados (Betim, Juatuba, Igarapé, Mário Campos, Mateus
-Leme e São Joaquim de Bicas) são **áreas prioritárias, não um limite** de
-atuação. O site reforça isso no hero, na missão, na página de Atuação, nos
-dados institucionais e no card de notícias.
+O site não apresenta municípios prioritários: a atuação é descrita como
+toda a Bacia do Paraopeba e a Represa de Três Marias. A única cidade citada
+é a da sede, São Joaquim de Bicas/MG.
 
 ## Base técnica de acessibilidade
 

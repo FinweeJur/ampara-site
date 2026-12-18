@@ -16,7 +16,7 @@
     {
       chaves: ["atua", "municipio", "cidade", "territorio", "onde"],
       resposta:
-        "A AMPARA atua com prioridade em Betim, Juatuba, Igarapé, Mário Campos, Mateus Leme e São Joaquim de Bicas. Esses municípios são áreas prioritárias, não um limite: a luta é em toda a Bacia do Paraopeba e na Represa de Três Marias.",
+        "A AMPARA se organiza com as pessoas atingidas ao longo de toda a Bacia do Paraopeba e da Represa de Três Marias. A sede fica em São Joaquim de Bicas, Minas Gerais.",
       links: [{ texto: "Ver territórios", href: "atuacao.html#territorios" }],
     },
     {
