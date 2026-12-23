@@ -5,7 +5,7 @@ Sete páginas estáticas (mais a 404), sem build: HTML, CSS e JavaScript puro.
 
 ## No ar
 
-- Site: <https://amparaatingidos.com.br/>
+- Site: <https://amparaatingidos.org.br/>
 - Repositório: <https://github.com/FinweeJur/ampara-site>
 
 Cada push na branch `main` republica o site pelo GitHub Pages.
