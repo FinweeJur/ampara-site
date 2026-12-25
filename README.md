@@ -45,7 +45,7 @@ ampara/
 │   ├── js/assistente.js  chatbot determinístico em diálogo nativo
 │   ├── js/busca.js       índice e busca no navegador
 │   ├── fonts/            Zodiak + Satoshi (Fontshare, self-hosted)
-│   └── img/              fotos tratadas de Nívea Magno
+│   └── img/              fotos tratadas de Nívea Magno e Patrícia Sousa
 ├── favicon.svg
 ├── robots.txt
 └── .nojekyll             publicado no GitHub Pages
@@ -94,8 +94,10 @@ Todos leves e com respeito a `prefers-reduced-motion`:
 3. **Notícias.** As quatro notas iniciais são institucionais. Ao publicar
    uma notícia real, copie um `.note-card` e use `data-type="noticia"`.
    Atualize também os contadores do filtro (`Todas`, `Notas`, `Notícias`).
-4. **Créditos das fotos.** As imagens são do ato de **6 anos do crime, em
-   2025**, e o site credita **Nívea Magno** em todas as páginas.
+4. **Créditos das fotos.** As imagens do ato de **6 anos do crime, em
+   2025** são de **Nívea Magno**; as de 2024 (Dia da Amazônia e Encontro das
+   Mulheres da Bacia do Paraopeba) são de **Patrícia Sousa**. O rodapé cita
+   as duas fotógrafas.
 5. **Domínio.** O site usa caminhos relativos, então funciona em qualquer
    host (GitHub Pages, Cloudflare Pages, hospedagem própria).
 
